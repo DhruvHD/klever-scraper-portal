@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Klever Scraper Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Hind+Vadodara:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120e2b;--bg2:#1c1640;--card:#221a52;--line:#3a2f7a;--tx:#f1eeff;--mut:#a79fd6;--teal:#2ee6c5;--amber:#ffb547;--pink:#ff5c93;--r:18px}
+:root[data-theme="light"]{--bg:#f3f0ff;--bg2:#e6e0ff;--card:#fff;--line:#cfc6ff;--tx:#1d1547;--mut:#5f559c}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,var(--bg2),transparent),var(--bg);color:var(--tx);font:16px/1.6 "Hind Vadodara","Segoe UI",sans-serif;min-height:100vh}
+h1,h2,h3,.sora{font-family:Sora,"Segoe UI",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:20px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding:30px 0 10px}
+.hero h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;margin:0 0 14px;font-weight:800;letter-spacing:-.03em;background:linear-gradient(100deg,var(--teal),var(--amber) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);max-width:46ch;margin:0 0 18px}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border:1px solid var(--line);border-radius:99px;color:var(--mut);font-size:.9rem}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--pink)}
+.pill.on .dot{background:var(--teal);animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 var(--teal)}70%,100%{box-shadow:0 0 0 10px transparent}}
+.tyrebox{display:grid;place-items:center}
+.tyre{width:min(280px,70vw);animation:spin 9s linear infinite;filter:drop-shadow(0 20px 40px rgba(46,230,197,.25))}
+body.busy .tyre{animation-duration:1.2s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tabs{display:flex;gap:10px;margin:18px 0}
+.tab{flex:1;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--tx);border-radius:var(--r);padding:16px;text-align:left;font:inherit;transition:.25s}
+.tab b{display:block;font-family:Sora,sans-serif}
+.tab span{color:var(--mut);font-size:.88rem}
+.tab[aria-selected="true"]{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal) inset,0 10px 30px -10px var(--teal)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card h2{margin:0 0 14px;font-size:1.15rem}
+label{display:block;font-size:.9rem;color:var(--mut);margin:12px 0 4px}
+input[type=text],input[type=number],select{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font:inherit}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.chk{display:flex;gap:10px;align-items:center;margin-top:12px;color:var(--tx)}
+.cmd{background:#0b0820;color:#7dffe6;border-radius:14px;padding:14px;font:14px/1.5 Consolas,Menlo,monospace;word-break:break-all;border:1px dashed var(--teal)}
+.btn{cursor:pointer;border:0;border-radius:12px;padding:11px 18px;font:600 .95rem Sora,sans-serif;background:linear-gradient(100deg,var(--teal),#6ea8ff);color:#06122a;transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.96)}
+.btn.alt{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.btn.stop{background:linear-gradient(100deg,var(--pink),var(--amber))}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+code{background:var(--bg);padding:1px 7px;border-radius:6px;color:var(--amber)}
+.note{color:var(--mut);font-size:.88rem}
+.banner{background:rgba(255,92,147,.15);border:1px solid var(--pink);border-radius:14px;padding:12px 16px;margin:14px 0}
+.hidden{display:none}
+.track{height:10px;border-radius:8px;background:var(--bg);overflow:hidden;margin:14px 0 6px}
+.track i{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--teal),var(--amber));transition:width .5s}
+.track.ind i{width:35%;animation:slide 1.2s ease-in-out infinite alternate}
+@keyframes slide{from{margin-left:0}to{margin-left:65%}}
+.console{background:#0b0820;color:#cbbfff;border-radius:14px;padding:14px;height:260px;overflow:auto;font:13px/1.5 Consolas,Menlo,monospace;white-space:pre-wrap;word-break:break-all}
+.file{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.file:last-child{border:0}
+.file small{color:var(--mut);display:block}
+.drop{border:2px dashed var(--line);border-radius:var(--r);padding:30px;text-align:center;cursor:pointer;transition:.25s;background:var(--card)}
+.drop.over,.drop:hover{border-color:var(--teal);background:var(--bg2)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.kpi small{color:var(--mut)}
+.kpi div{font:800 1.8rem Sora,sans-serif}
+.kpi:nth-child(1) div{color:var(--teal)}.kpi:nth-child(2) div{color:var(--amber)}.kpi:nth-child(3) div{color:var(--pink)}.kpi:nth-child(4) div{color:#8fb4ff}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:110px 1fr 46px;gap:10px;align-items:center;font-size:.9rem}
+.bar i{display:block;height:14px;border-radius:8px;background:linear-gradient(90deg,var(--teal),var(--amber));width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tools input{flex:1;min-width:180px}.tools select{flex:0 0 200px}
+.scroll{overflow:auto;border-radius:14px;border:1px solid var(--line);max-height:480px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:9px 12px;text-align:left;white-space:nowrap;border-bottom:1px solid var(--line)}
+th{position:sticky;top:0;background:var(--bg2);cursor:pointer;font-family:Sora,sans-serif}
+tr:hover td{background:rgba(46,230,197,.07)}
+.tag{background:var(--pink);color:#fff;border-radius:8px;padding:1px 8px;font-size:.8rem}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,120px);background:var(--teal);color:#06122a;padding:10px 20px;border-radius:99px;font-weight:600;transition:transform .35s;z-index:9}
+.toast.show{transform:translate(-50%,0)}
+h2.big{font-size:1.5rem;margin:34px 0 12px}
+@media(max-width:820px){.hero,.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.tyrebox{order:-1}}
+@media(prefers-reduced-motion:reduce){.tyre,.pill.on .dot,.track.ind i{animation:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <button class="btn alt" id="theme" style="float:right">Light / Dark</button>
+  <section class="hero">
+    <div>
+      <span class="pill" id="srv"><span class="dot"></span><span id="srvt">Checking server...</span></span>
+      <h1 style="margin-top:14px">Klever Scraper Portal</h1>
+      <p>Run your Kafaratplus and Tireex tyre scrapers, update the script files, and explore the results in one place.</p>
+      <button class="btn" onclick="go('runcard')">Run a scraper</button>
+      <button class="btn alt" onclick="go('analyzer')">Open analyzer</button>
+    </div>
+    <div class="tyrebox" aria-hidden="true">
+      <svg class="tyre" viewBox="0 0 300 300">
+        <defs><radialGradient id="rub"><stop offset="70%" stop-color="#0c0a1f"/><stop offset="100%" stop-color="#2a2260"/></radialGradient>
+        <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ee6c5"/><stop offset="1" stop-color="#ffb547"/></linearGradient></defs>
+        <circle cx="150" cy="150" r="145" fill="url(#rub)" stroke="#3a2f7a" stroke-width="3"/>
+        <g stroke="#4b3fa0" stroke-width="7" stroke-linecap="round" id="tread"></g>
+        <circle cx="150" cy="150" r="88" fill="#171236" stroke="url(#rim)" stroke-width="6"/>
+        <g stroke="url(#rim)" stroke-width="9" stroke-linecap="round"><path d="M150 70v36M150 194v36M70 150h36M194 150h36M93 93l25 25M182 182l25 25M207 93l-25 25M118 182l-25 25"/></g>
+        <circle cx="150" cy="150" r="18" fill="url(#rim)"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="banner hidden" id="offline"><b>Server is offline.</b> Run <code>python server.py</code> in the portal folder, then open <code>http://127.0.0.1:5000</code>. Until then you can still build commands and analyze CSV files.</div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-s="kafarat"><b>Kafaratplus</b><span>PCR &amp; SUV tires &middot; scan.py</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-s="tireex"><b>Tireex</b><span>Scrapy spider &middot; scan2.py</span></button>
+  </div>
+
+  <div class="grid" id="runcard">
+    <div class="card">
+      <h2>Run settings</h2>
+      <div id="f-kafarat"><p class="note" style="margin:0">Kafaratplus has no options. It scans every page automatically (100 products per page).</p></div>
+      <div id="f-tireex" class="hidden">
+        <label for="lang">Language</label>
+        <select id="lang"><option value="en">English</option><option value="ar">Arabic</option></select>
+        <label for="end">Last page (0 = all pages)</label>
+        <input type="number" id="end" value="0" min="0">
+        <label for="cat">Category URL (optional)</label>
+        <input type="text" id="cat" placeholder="https://tireex.com/en/product-category/kumho-tires/">
+        <label class="chk"><input type="checkbox" id="det" checked> Scrape product detail pages (SKU, stock)</label>
+        <label class="chk"><input type="checkbox" id="resume"> Pause and resume support (JOBDIR)</label>
+      </div>
+      <div class="row">
+        <button class="btn" id="run">&#9654; Run scraper</button>
+        <button class="btn stop" id="stop" disabled>&#9632; Stop</button>
+        <button class="btn alt" id="copy">Copy command</button>
+      </div>
+      <p class="note">Command preview</p>
+      <div class="cmd" id="cmd"></div>
+    </div>
+    <div class="card">
+      <h2>Live console <span class="note" id="state" style="font-weight:400"></span></h2>
+      <div class="track" id="track"><i id="bar"></i></div>
+      <div class="note" id="prog">Idle</div>
+      <div class="console" id="console">Nothing running yet.</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Script files</h2>
+      <p class="note" style="margin-top:0">Choose an updated .py file to replace the current one. The old version is backed up automatically in <code>script_backups</code>.</p>
+      <div id="scripts"></div>
+      <input type="file" id="upl" accept=".py" hidden>
+    </div>
+    <div class="card">
+      <h2>Output files</h2>
+      <div id="outs"><p class="note">No CSV files yet.</p></div>
+      <div class="row"><button class="btn alt" id="refresh">Refresh list</button></div>
+    </div>
+  </div>
+
+  <section id="analyzer">
+    <h2 class="big">CSV analyzer</h2>
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a CSV file">
+      <b class="sora">Drop a CSV here</b><br><span class="note">or click to choose one. Files stay in your browser.</span>
+      <input type="file" id="file" accept=".csv" hidden>
+    </div>
+    <div id="result" class="hidden">
+      <div class="kpis">
+        <div class="kpi"><small>Total products</small><div id="k1">0</div></div>
+        <div class="kpi"><small>Brands</small><div id="k2">0</div></div>
+        <div class="kpi"><small>Average price (SAR)</small><div id="k3">0</div></div>
+        <div class="kpi"><small>Discounted</small><div id="k4">0</div></div>
+      </div>
+      <div class="grid">
+        <div class="card"><h2>Top 8 brands</h2><div class="bars" id="bars"></div></div>
+        <div class="card"><h2>Price range (SAR)</h2><div class="bars" id="range"></div></div>
+      </div>
+      <div class="card">
+        <div class="tools">
+          <input type="text" id="q" placeholder="Search brand, size, title...">
+          <select id="brandf"><option value="">All brands</option></select>
+          <button class="btn alt" id="export">Download filtered CSV</button>
+        </div>
+        <div class="scroll"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
+        <p class="note" id="count"></p>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id), go=id=>$(id).scrollIntoView({behavior:"smooth"});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+(function(){let s="";for(let i=0;i<36;i++){const a=i*10*Math.PI/180,c=Math.cos(a),n=Math.sin(a);s+=`<line x1="${150+c*118}" y1="${150+n*118}" x2="${150+c*138}" y2="${150+n*138}"/>`}$("tread").innerHTML=s})();
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),2200)}
+$("theme").onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==="light"?"dark":"light"};
+const H={"X-Klever":"1"};
+const kb=n=>n>1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
+const when=t=>t?new Date(t*1000).toLocaleString():"-";
+
+/* ---------- settings + command ---------- */
+let src="kafarat",online=false,running=false,seen=0,timer=null;
+const opts=()=>({lang:$("lang").value,end:+$("end").value||0,category:$("cat").value.trim(),details:$("det").checked,resume:$("resume").checked});
+function cmdText(){
+  if(src==="kafarat")return "python scan.py";
+  const o=opts();let c="python -m scrapy runspider scan2.py";
+  if(o.lang==="ar")c+=" -a lang=ar";if(o.end>0)c+=` -a end=${o.end}`;if(o.category)c+=` -a category=${o.category}`;
+  if(!o.details)c+=" -a details=0";if(o.resume)c+=" -s JOBDIR=crawl_state";return c}
+function build(){$("cmd").textContent=cmdText()}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{src=b.dataset.s;document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===b));$("f-kafarat").classList.toggle("hidden",src!=="kafarat");$("f-tireex").classList.toggle("hidden",src!=="tireex");build()});
+["lang","end","cat","det","resume"].forEach(i=>$(i).addEventListener("input",build));build();
+$("copy").onclick=()=>navigator.clipboard.writeText($("cmd").textContent).then(()=>toast("Command copied"),()=>toast("Copy failed. Select the text manually."));
+
+/* ---------- server state ---------- */
+function setBusy(r){running=r;document.body.classList.toggle("busy",r);$("run").disabled=r||!online;$("stop").disabled=!r;
+  $("track").classList.toggle("ind",r)}
+function renderScripts(f){
+  $("scripts").innerHTML=Object.entries(f).map(([k,v])=>`<div class="file"><div><b>${v.name}</b> <small>${v.exists?kb(v.size)+" &middot; updated "+when(v.modified):"Not found in the portal folder"}</small></div><button class="btn alt" data-up="${k}" ${running?"disabled":""}>${v.exists?"Update file":"Add file"}</button></div>`).join("");
+  document.querySelectorAll("[data-up]").forEach(b=>b.onclick=()=>{upKey=b.dataset.up;$("upl").value="";$("upl").click()})}
+let upKey=null;
+$("upl").onchange=async e=>{const f=e.target.files[0];if(!f)return;const fd=new FormData();fd.append("file",f);
+  try{const r=await fetch("/api/upload/"+upKey,{method:"POST",headers:H,body:fd});const j=await r.json();
+    toast(r.ok?`${j.name} updated (${kb(j.size)})`:j.error);poll(true)}catch{toast("Server is offline")}};
+async function poll(force){
+  try{
+    const r=await fetch("/api/status?since="+seen),j=await r.json();
+    if(!online||force){online=true;$("offline").classList.add("hidden");$("srv").classList.add("on");$("srvt").textContent="Server connected";}
+    renderScripts(j.files);
+    if(j.log.length){const c=$("console");if(seen===0)c.textContent="";c.textContent+=j.log.join("\n")+"\n";c.scrollTop=c.scrollHeight;
+      j.log.forEach(l=>{let m=l.match(/Fetching page (\d+)\/(\d+)/);if(m){$("track").classList.remove("ind");$("bar").style.width=(m[1]/m[2]*100)+"%";$("prog").textContent=`Page ${m[1]} of ${m[2]}`}
+        m=l.match(/Page (\d+): (\d+) cards.*total (\d+)/);if(m)$("prog").textContent=`Page ${m[1]} done, ${m[3]} products found`})}
+    seen=j.total;
+    const was=running;setBusy(j.running);
+    $("state").textContent=j.running?"- running "+j.script:(j.code===null?"":j.code===0?"- finished":"- stopped (code "+j.code+")");
+    if(was&&!j.running){$("bar").style.width=j.code===0?"100%":$("bar").style.width;toast(j.code===0?"Scraper finished":"Scraper stopped");loadOuts()}
+  }catch{online=false;$("offline").classList.remove("hidden");$("srv").classList.remove("on");$("srvt").textContent="Server offline";setBusy(false);$("run").disabled=true}
+}
+$("run").onclick=async()=>{seen=0;$("bar").style.width="0";$("prog").textContent="Starting...";
+  const r=await fetch("/api/run/"+src,{method:"POST",headers:{...H,"Content-Type":"application/json"},body:JSON.stringify(opts())});
+  const j=await r.json();if(!r.ok)toast(j.error);poll()};
+$("stop").onclick=async()=>{await fetch("/api/stop",{method:"POST",headers:H});poll()};
+async function loadOuts(){
+  try{const l=await (await fetch("/api/outputs")).json();
+    $("outs").innerHTML=l.length?l.map(f=>`<div class="file"><div><b>${esc(f.name)}</b><small>${kb(f.size)} &middot; ${when(f.modified)}</small></div><div class="row" style="margin:0"><button class="btn" data-an="${esc(f.name)}">Analyze</button><a class="btn alt" style="text-decoration:none" href="/api/csv/${encodeURIComponent(f.name)}?dl=1">Download</a></div></div>`).join(""):'<p class="note">No CSV files yet.</p>';
+    document.querySelectorAll("[data-an]").forEach(b=>b.onclick=async()=>load(await (await fetch("/api/csv/"+encodeURIComponent(b.dataset.an))).text()))}catch{}}
+$("refresh").onclick=loadOuts;
+poll(true);loadOuts();timer=setInterval(poll,1200);
+
+/* ---------- CSV analyzer ---------- */
+function parseCSV(t){t=t.replace(/^\uFEFF/,"");const rows=[];let r=[],f="",q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===","){r.push(f);f=""}
+    else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;r.push(f);f="";if(r.length>1||r[0]!=="")rows.push(r);r=[]}
+    else f+=c}
+  if(f!==""||r.length){r.push(f);rows.push(r)}return rows}
+let HD=[],D=[],view=[],sortK=null,asc=true,cols={},showCols=[];
+const pick=(...n)=>HD.find(h=>n.includes(h.toLowerCase()));
+function load(text){
+  const rows=parseCSV(text);if(rows.length<2){toast("The CSV file is empty");return}
+  HD=rows[0];D=rows.slice(1).map(r=>Object.fromEntries(HD.map((h,i)=>[h,r[i]||""])));
+  cols={brand:pick("brand"),price:pick("price_sar","sale_price"),disc:pick("discount"),title:pick("title"),size:pick("size")};
+  const nm=v=>parseFloat(String(v).replace(/[^\d.]/g,""))||0;
+  const brands={};D.forEach(d=>{const b=d[cols.brand]||"Unknown";brands[b]=(brands[b]||0)+1});
+  const prices=D.map(d=>nm(d[cols.price])).filter(x=>x>0);
+  const avg=prices.length?prices.reduce((a,b)=>a+b,0)/prices.length:0;
+  $("result").classList.remove("hidden");
+  const cnt=(el,v,dec=0)=>{const st=performance.now();(function f(t){const p=Math.min(1,(t-st)/900);el.textContent=(v*p).toLocaleString("en",{maximumFractionDigits:dec,minimumFractionDigits:dec});if(p<1)requestAnimationFrame(f)})(st)};
+  cnt($("k1"),D.length);cnt($("k2"),Object.keys(brands).length);cnt($("k3"),avg,2);cnt($("k4"),D.filter(d=>cols.disc&&d[cols.disc]).length);
+  const top=Object.entries(brands).sort((a,b)=>b[1]-a[1]).slice(0,8),mx=top[0][1];
+  $("bars").innerHTML=top.map(([b,n])=>`<div class="bar"><span>${esc(b)}</span><i data-w="${n/mx*100}"></i><span>${n}</span></div>`).join("");
+  if(prices.length){const mn=Math.min(...prices),mxp=Math.max(...prices),step=(mxp-mn)/5||1,bk=Array(5).fill(0);
+    prices.forEach(p=>bk[Math.min(4,Math.floor((p-mn)/step))]++);const bm=Math.max(...bk)||1;
+    $("range").innerHTML=bk.map((n,i)=>`<div class="bar"><span>${Math.round(mn+i*step)}-${Math.round(mn+(i+1)*step)}</span><i data-w="${n/bm*100}"></i><span>${n}</span></div>`).join("")}
+  setTimeout(()=>document.querySelectorAll(".bar i").forEach(i=>i.style.width=i.dataset.w+"%"),50);
+  $("brandf").innerHTML='<option value="">All brands</option>'+Object.keys(brands).sort().map(b=>`<option>${esc(b)}</option>`).join("");
+  showCols=[...new Set([cols.brand,cols.title,cols.size,cols.price,cols.disc,pick("origin"),pick("year","year_dot","dot"),pick("set_of_4_price")].filter(Boolean))];
+  $("thead").innerHTML=showCols.map(h=>`<th data-k="${esc(h)}">${esc(h)} &#8693;</th>`).join("");
+  document.querySelectorAll("th").forEach(t=>t.onclick=()=>{asc=sortK===t.dataset.k?!asc:true;sortK=t.dataset.k;render()});
+  render();go("result");toast(D.length+" products loaded");
+}
+function render(){
+  const q=$("q").value.toLowerCase(),b=$("brandf").value;
+  view=D.filter(d=>(!b||d[cols.brand]===b)&&(!q||Object.values(d).some(v=>String(v).toLowerCase().includes(q))));
+  if(sortK){const num=view.every(d=>d[sortK]===""||!isNaN(parseFloat(d[sortK])));view.sort((x,y)=>{const a=num?parseFloat(x[sortK])||0:x[sortK],c=num?parseFloat(y[sortK])||0:y[sortK];return(a>c?1:a<c?-1:0)*(asc?1:-1)})}
+  $("tbody").innerHTML=view.slice(0,300).map(d=>"<tr>"+showCols.map(h=>`<td>${h===cols.disc&&d[h]?`<span class="tag">${esc(d[h])}</span>`:esc(d[h])}</td>`).join("")+"</tr>").join("");
+  $("count").textContent=`Showing ${Math.min(300,view.length)} of ${view.length} matching products. The download contains all of them.`;
+}
+$("q").oninput=render;$("brandf").onchange=render;
+$("export").onclick=()=>{const e=v=>`"${String(v).replace(/"/g,'""')}"`;const t="\uFEFF"+[HD.map(e).join(","),...view.map(d=>HD.map(h=>e(d[h])).join(","))].join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv"}));a.download="filtered_tyres.csv";a.click()};
+const dz=$("drop");dz.onclick=()=>$("file").click();dz.onkeydown=e=>{if(e.key==="Enter")$("file").click()};
+const rd=f=>f&&f.text().then(load);
+$("file").onchange=e=>rd(e.target.files[0]);
+dz.ondragover=e=>{e.preventDefault();dz.classList.add("over")};dz.ondragleave=()=>dz.classList.remove("over");
+dz.ondrop=e=>{e.preventDefault();dz.classList.remove("over");rd(e.dataTransfer.files[0])};
+</script>
+</body>
+</html>
